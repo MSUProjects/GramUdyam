@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>GramUdyam: business and loan guide for villages</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f7a5a'/%3E%3Cpath d='M16 25V13m0 4c-6 0-7-4-7-7 5 0 7 3 7 7zm0-3c0-4 2-7 7-7 0 4-2 7-7 7z' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M16 25V13m0 4c-6 0-7-4-7-7 5 0 7 3 7 7zm0-3c0-4 2-7 7-7 0 4-2 7-7 7z"/></svg><div><b>GramUdyam</b><span data-t="tagline"></span></div></div>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button><button type="button" data-lang="gu" lang="gu">ગુજરાતી</button>
+    </div>
+    <button type="button" class="ghost" id="openKey" data-t="settings"></button>
+  </div>
+</header>
+
+<main>
+  <section class="ask" id="ask">
+    <div class="intro"><h1 data-t="hero"></h1><p data-t="heroSub"></p></div>
+    <div class="panel">
+      <form id="sayForm">
+        <label for="say" data-t="sayIt"></label>
+        <textarea id="say" rows="2" data-p="sayPlaceholder"></textarea>
+        <div class="row"><button type="button" class="ghost" id="mic"><span aria-hidden="true">🎤</span> <span id="micText" data-t="speak"></span></button><button class="second" id="fill" data-t="fill"></button></div>
+        <p class="msg" id="sayMsg" role="status"></p>
+      </form>
+      <form id="form" novalidate>
+        <div class="two">
+          <div><label for="place" data-t="place"></label><input id="place" list="places" autocomplete="off" data-p="placeHint"><datalist id="places"></datalist></div>
+          <div><label for="savings" data-t="savings"></label><input id="savings" inputmode="numeric" autocomplete="off" placeholder="1,00,000"></div>
+        </div>
+        <fieldset><legend data-t="business"></legend><div class="biz" id="biz"></div></fieldset>
+        <div class="two end">
+          <div><label for="known" data-t="known"></label><input id="known" type="number" min="0" max="999"></div>
+          <button class="main" id="make" data-t="make"></button>
+        </div>
+        <p class="msg err" id="formMsg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="results" hidden>
+    <section class="loan">
+      <div class="head"><h2 data-t="loanTitle"></h2><div class="noprint row"><button type="button" class="ghost" id="edit" data-t="changeInput"></button><button type="button" class="ghost" id="print" data-t="print"></button></div></div>
+      <div id="loan"></div>
+    </section>
+
+    <section class="report">
+      <div class="head"><div><h2 id="reportTitle"></h2><p class="source" id="source"></p></div><button type="button" class="ghost noprint" id="listen" data-t="listen"></button></div>
+      <p class="summary" id="summary"></p>
+      <div class="cols"><div id="reportMain"></div><aside><h3 data-t="map"></h3><div id="map"></div><p class="note" data-t="mapNote"></p><div id="reportSide"></div></aside></div>
+    </section>
+
+    <section class="chat noprint">
+      <h2 data-t="chat"></h2><p class="note" data-t="chatNote"></p>
+      <div id="log" aria-live="polite"></div>
+      <form id="chatForm" class="row"><input id="question" data-p="chatHint" data-a="chat" autocomplete="off"><button class="main" id="send" data-t="send"></button></form>
+    </section>
+  </div>
+</main>
+
+<dialog id="keyDialog">
+  <form method="dialog" id="keyForm">
+    <h2 data-t="keyTitle"></h2><p data-t="keyText"></p>
+    <label for="key" data-t="keyLabel"></label><input id="key" type="password" autocomplete="off" spellcheck="false">
+    <p class="msg" id="keyMsg" role="status"></p>
+    <div class="row"><button type="button" class="main" id="saveKey" data-t="save"></button><button type="button" class="ghost" id="removeKey" data-t="remove"></button><button class="ghost" data-t="close"></button></div>
+  </form>
+</dialog>
+<div id="tip" role="tooltip" hidden></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/parse.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/advisor.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
