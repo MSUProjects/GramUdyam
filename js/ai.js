@@ -5,7 +5,7 @@
   var MODELS = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest']; // tried in order; the first wrote the best Gujarati in our tests
   var STORE = 'gemini_key', TIMEOUT = 15000;
   // Built-in testing key so testers can try AI features without pasting one; a key saved in AI settings overrides it.
-  var DEFAULT_KEY = 'AQ.Ab8RN6InJw0vxz0MK8L_xaD1ynAzKCVfjOgmmTNRlelju7MxJw';
+  var DEFAULT_KEY = 'AQ.Ab8RN6LbYV5o2ERXDXBo9KKYjgwTXBT3xW4FQ51JiBfuFvcdGg';
   var LANG = { en: 'simple English', hi: 'simple Hindi in Devanagari script', gu: 'simple Gujarati in Gujarati script' };
   var LISTS = ['channels', 'opportunities', 'strengths', 'weaknesses', 'swot_opportunities', 'swot_threats', 'threats', 'pricing', 'next_steps'];
   var TEXTS = ['summary', 'reach', 'competitors'];
